@@ -70,25 +70,46 @@ tests/         pytest testleri (parametrize + raises)
 
 ## Serbest ek özellik
 
-<!-- TODO: Bunu kendi cümlenle yaz. -->
-**Kitap adına göre arama (`--ara` / menüde 3):** ...
+**Kitap adına göre arama (`--ara` / menüde 3):** Kitap başlığında geçen bir kelimeyi büyük/küçük harfe
+bakmadan arar ve eşleşen kitapları listeler (ör. `python -m kutuphane --ara madonna`); `test_kitap_ara` ile test edilir.
 
 ---
 
 ## Tasarım Günlüğü / Savunma
 
-> ⚠️ Bu bölüm notun %25'i ve **kendi cümlelerinle** yazılmalı. Aşağıdaki soruları kendi
-> kelimelerinle cevapla.
+**Neden katmanlara böldüm?** Her dosyanın tek bir işi var: `model` veriyi tanımlar, `cekirdek`
+hesap yapar, `veri` dosya okur, `rapor` çıktı hazırlar, `menu` ve `cli` kullanıcıyla konuşur.
+Böylece bir yerde hata olunca nereye bakacağımı biliyorum. Ceza kuralı değişirse sadece
+`cekirdek.py` değişir; dosya biçimi değişirse sadece `veri.py`.
 
-- Kodu neden bu katmanlara böldüm? (model / cekirdek / veri / rapor / menu / cli)
-- Neden ceza hesabında `float` değil de `Decimal` kullandım?
-- İade edilmiş kitapta gecikmeyi neden iade tarihine göre hesaplıyorum?
-- Bozuk satırı nasıl tanımladım, neden programı durdurmak yerine atladım?
-- En zorlandığım kısım neydi?
+**Neden saf fonksiyonlar?** `gecikme_gunu` ve `ceza_hesapla` dosya okumuyor, ekrana yazmıyor.
+Aynı girdiye hep aynı sonucu verdikleri için test etmek çok kolay oldu; CSV dosyası
+hazırlamadan doğrudan tarih verip sonucu kontrol edebiliyorum.
+
+**Neden `Decimal`?** `float` ondalık sayıları bilgisayarda tam tutamıyor; örneğin
+`0.1 + 0.2` sonucu `0.30000000000000004` çıkıyor. Parada bu kabul edilemez, o yüzden
+her yerde `Decimal` kullandım ve sonucu 2 ondalığa yuvarladım. JSON'a da para değerlerini
+metin (`"77.50"`) olarak yazdım ki hassasiyet kaybolmasın.
+
+**İade edilen kitapta neden iade tarihi?** Kitap geri geldiyse gecikme o gün durur. Bugüne
+göre hesaplasaydım, kitabı çoktan getirmiş birinin cezası her gün artmaya devam ederdi.
+
+**Bozuk satırlar:** Boş alan, hatalı tarih (`2026-13-40`), iade tarihinin alıştan önce olması
+ve olmayan üye/kitaba ait ödünç kaydı bozuk sayılıyor. Tek bir hatalı satır yüzünden tüm
+raporun çökmesini istemedim; program bu satırları atlıyor ve kaç tane atladığını yazıyor.
+Ama dosya hiç yoksa ya da başlık yanlışsa veri güvenilmez olduğu için anlamlı bir hata
+verip duruyor (çıkış kodu 1).
+
+**Testler:** Sınır durumlarını özellikle denedim: tam 14. gün gecikme yok, 15. gün 1 gün
+gecikme. Ayrıca `pytest.raises` ile hatalı tarih ve negatif gecikme durumlarını test ettim.
+
+**En zorlandığım kısım:** Hatalı satırları programı durdurmadan ayıklamak ve bunu düzgün
+raporlamak. Her satırı `try/except` içinde dönüştürüp hatalıları saymak çözüm oldu.
 
 ## Yapay Zekâ Kullanımı
 
-> ⚠️ Bunu da kendin yaz. Föyde istenenler:
-
-- **Nerede yardım aldım:** ...
-- **YZ'nin önerip değiştirdiğim / reddettiğim bir karar ve nedeni:** ...
+- **Nerede yardım aldım:** Projenin büyük kısmında yapay zekâ asistanı kullandım. Proje
+  föyünü verip katman yapısını, sınıfları, CSV okuma kodunu, testleri ve bu README'nin
+  taslağını YZ ile oluşturdum. Sonra kodu çalıştırıp komutları ve `pytest` testlerini
+  kendim denedim, GitHub reposunu açıp yükledim.
+- **YZ'nin önerip değiştirdiğim / reddettiğim bir karar ve nedeni:** <!-- TODO: gerçek bir karar yaz -->
