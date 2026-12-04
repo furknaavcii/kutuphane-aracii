@@ -57,6 +57,13 @@ def test_toplam_ceza_float_hatasi_yapmaz() -> None:
     assert toplam_ceza([Decimal("0.10"), Decimal("0.20")]) == Decimal("0.30")
 
 
+def test_hesap_tarihi_alistan_onceyse_gecikme_sifir() -> None:
+    # --bugun ile geçmiş bir tarih verilirse program çökmemeli
+    odunc = Odunc("U01", "K01", date(2026, 11, 1))
+    assert odunc.gecikme(date(2026, 10, 1)) == 0
+    assert odunc.ceza(date(2026, 10, 1)) == Decimal("0.00")
+
+
 def test_iade_edilen_kitapta_iade_tarihi_kullanilir() -> None:
     odunc = Odunc("U01", "K01", date(2026, 11, 1), date(2026, 11, 20))
     # bugün çok ileri olsa da gecikme iade gününe göre hesaplanır: 19 - 14 = 5

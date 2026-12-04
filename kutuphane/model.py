@@ -55,8 +55,14 @@ class Odunc:
         return self.iade_tarihi if self.iade_tarihi is not None else bugun
 
     def gecikme(self, bugun: date) -> int:
-        """Bu ödünç kaydının geciken gün sayısını döndürür."""
-        return gecikme_gunu(self.alis_tarihi, self.bitis_tarihi(bugun))
+        """Bu ödünç kaydının geciken gün sayısını döndürür.
+
+        Hesap tarihi alış tarihinden önceyse (kitap o tarihte henüz alınmamışsa) gecikme 0'dır.
+        """
+        bitis = self.bitis_tarihi(bugun)
+        if bitis < self.alis_tarihi:
+            return 0
+        return gecikme_gunu(self.alis_tarihi, bitis)
 
     def ceza(self, bugun: date) -> Decimal:
         """Bu ödünç kaydının TL cezasını döndürür."""

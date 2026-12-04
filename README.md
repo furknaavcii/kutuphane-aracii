@@ -66,7 +66,7 @@ tests/         pytest testleri (parametrize + raises)
 | 3 | sınıflar | `model.py` → `Uye`, `Kitap`, `Odunc` + metotlar |
 | 4 | modüller | `kutuphane/` paketi, 6 ayrı modül |
 | 5 | dosya / istisna / CLI | `veri.py` CSV okuma, `VeriHatasi`, `cli.py` argparse |
-| 6 | kalite | tip ipuçları, docstring'ler, `tests/` altında 22 test |
+| 6 | kalite | tip ipuçları, docstring'ler, `tests/` altında 26 test |
 | 7 | proje / Git | GitHub reposu, adım adım commit geçmişi |
 | 8 | veri katmanı | bozuk satır atlama, `Decimal` ceza, `rapor.json` |
 

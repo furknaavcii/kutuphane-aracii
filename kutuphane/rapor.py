@@ -87,9 +87,8 @@ def gecikenler_metni(satirlar: list[GecikmeSatiri]) -> str:
 
 def ceza_metni(veri: KutuphaneVerisi, uye_id: str, bugun: date) -> str:
     """Bir üyenin ceza dökümünü metin olarak döndürür."""
-    uye = veri.uyeler.get(uye_id)
-    oduncler = uyenin_oduncleri(veri, uye_id)
-    satirlar = [f"{uye_id} - {uye.tam_ad() if uye else ''}"]
+    oduncler = uyenin_oduncleri(veri, uye_id)  # üye yoksa burada VeriHatasi fırlar
+    satirlar = [f"{uye_id} - {veri.uyeler[uye_id].tam_ad()}"]
     for o in oduncler:
         satirlar.append(
             f"  {veri.kitaplar[o.kitap_id].baslik:<35} gecikme: {o.gecikme(bugun):>3} gün  ceza: {para(o.ceza(bugun))}"
