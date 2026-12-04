@@ -9,6 +9,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 GUN_LIMITI: int = 14
 GUNLUK_CEZA: Decimal = Decimal("2.50")
+AZAMI_CEZA: Decimal = Decimal("100.00")  # bir ödünç kaydı için ceza tavanı
 KURUS: Decimal = Decimal("0.01")
 
 
@@ -28,15 +29,20 @@ def gecikme_gunu(alis_gunu: date, bugun: date, gun_limiti: int = GUN_LIMITI) -> 
     return max(0, gecen_gun - gun_limiti)
 
 
-def ceza_hesapla(gecikme: int, gunluk_ceza: Decimal = GUNLUK_CEZA) -> Decimal:
+def ceza_hesapla(
+    gecikme: int, gunluk_ceza: Decimal = GUNLUK_CEZA, azami_ceza: Decimal = AZAMI_CEZA
+) -> Decimal:
     """Gecikme gününe göre TL cezasını 2 ondalıklı Decimal olarak döndürür.
+
+    Ceza, bir ödünç kaydı için `azami_ceza` tutarını geçmez.
 
     Raises:
         ValueError: gecikme negatifse.
     """
     if gecikme < 0:
         raise ValueError("Gecikme günü negatif olamaz.")
-    return (Decimal(gecikme) * gunluk_ceza).quantize(KURUS, rounding=ROUND_HALF_UP)
+    ceza = min(Decimal(gecikme) * gunluk_ceza, azami_ceza)
+    return ceza.quantize(KURUS, rounding=ROUND_HALF_UP)
 
 
 def toplam_ceza(cezalar: list[Decimal]) -> Decimal:

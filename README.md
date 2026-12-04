@@ -27,8 +27,10 @@ Ek seçenekler: `--bugun 2026-12-04` (hesap tarihini sabitler), `--veri KLASOR` 
 
 ```
 gecikme gunu = max(0, (bitis - alis gunu) - 14)
-ceza         = gecikme gunu * 2.50 TL      (Decimal, 2 ondalık)
+ceza         = min(gecikme gunu * 2.50 TL, 100.00 TL)   (Decimal, 2 ondalık)
 ```
+
+Bir ödünç kaydının cezası en fazla **100 TL** olur (40 gün ve üzeri gecikmede tavana ulaşır).
 
 `bitis`: kitap iade edildiyse iade tarihi, edilmediyse bugün.
 
@@ -112,4 +114,9 @@ raporlamak. Her satırı `try/except` içinde dönüştürüp hatalıları sayma
   föyünü verip katman yapısını, sınıfları, CSV okuma kodunu, testleri ve bu README'nin
   taslağını YZ ile oluşturdum. Sonra kodu çalıştırıp komutları ve `pytest` testlerini
   kendim denedim, GitHub reposunu açıp yükledim.
-- **YZ'nin önerip değiştirdiğim / reddettiğim bir karar ve nedeni:** <!-- TODO: gerçek bir karar yaz -->
+- **YZ'nin önerip değiştirdiğim / reddettiğim bir karar ve nedeni:** YZ'nin ilk
+  yazdığı kodda ceza sınırsızdı; gecikme uzadıkça ceza sonsuza kadar artıyordu (ör. 1 yıl gecikmede
+  900 TL'yi geçiyordu). Bunu değiştirip bir ödünç kaydı için **100 TL tavan** koydum. Nedeni:
+  bir kitabın cezasının kitabın kendi fiyatından çok daha yüksek olması mantıklı ve adil değil.
+  Tavanı `cekirdek.py` içinde `AZAMI_CEZA` sabiti olarak tanımladım, sınırı (40 ve 41 gün) test
+  ettim.

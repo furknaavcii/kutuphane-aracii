@@ -30,6 +30,9 @@ def test_gecikme_gunu(alis: date, bugun: date, beklenen: int) -> None:
         (1, Decimal("2.50")),
         (3, Decimal("7.50")),
         (31, Decimal("77.50")),
+        (40, Decimal("100.00")),   # tam sınır: 40 * 2.50 = 100
+        (41, Decimal("100.00")),   # tavanı aşmaz
+        (365, Decimal("100.00")),
     ],
 )
 def test_ceza_hesapla(gecikme: int, beklenen: Decimal) -> None:
